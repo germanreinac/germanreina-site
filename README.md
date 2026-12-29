@@ -1,5 +1,7 @@
 # germanreina-site
 
+Live at https://germanreina.com, served by GitHub Pages from the branch `claude/personal-website-redesign-9959ut` (the `CNAME` file holds the domain). Every push to that branch goes live within a minute or two.
+
 Personal site. Plain HTML, CSS and JS, no build step. Open `index.html` or serve the folder with any static host.
 
 ## The site (`index.html`)

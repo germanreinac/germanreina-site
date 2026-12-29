@@ -171,6 +171,7 @@ window.PROJECTS = [
     //             "How it got there", one entry per round, each with its own images.
     // Text in [square brackets] and every image here is a stand-in until the real ones are in.
     page: {
+      draft: true, // stand-in images and text: hidden from the Work list until the real ones are in
       line: "[One line: what Everdale was and what you did on it.]",
       facts: [["Role", "Concept art"], ["Client", "Supercell, with Zombot Studio"], ["Year", "2019"], ["Scope", "[What you were responsible for]"]],
       glance: [

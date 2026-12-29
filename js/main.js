@@ -288,7 +288,8 @@
   // A project that has a page of its own opens that; the others open the side sheet.
   function openProject(slug) {
     var p = bySlug[slug];
-    if (p && p.page && document.getElementById("view-project")) go("#work/" + slug);
+    // a page marked draft is only reachable by its address (#work/<slug>), not from the Work list
+    if (p && p.page && !p.page.draft && document.getElementById("view-project")) go("#work/" + slug);
     else openSheet(slug);
   }
 
@@ -384,7 +385,7 @@
       links.forEach(function (l) { io.observe(l.sec); });
     }
     // the next project that has a page, if there is one
-    var withPages = projects.filter(function (q) { return q.page; }), ix = withPages.indexOf(p);
+    var withPages = projects.filter(function (q) { return q.page && (!q.page.draft || q === p); }), ix = withPages.indexOf(p);
     var foot = el("footer", "index__foot project__foot");
     if (withPages.length > 1) {
       var nx = withPages[(ix + 1) % withPages.length], na = el("a", null, "Next: " + nx.title + " →");
