@@ -19,6 +19,12 @@ The home page has a Behead button (bottom left). The figure's head pops off as a
 
 Files: `index.html`, `css/style.css`, `js/main.js`, and the content in `js/projects.js`. The home video is `images/home/ra.mp4` with `images/home/ra-poster.jpg` as its still.
 
+### Changing the email
+
+The address on About is stored scrambled as `mail` in `js/projects.js`. In any browser console, run this with the new address and paste the result there (don't write the address itself in any file, as the repository is public):
+
+    JSON.stringify([..."name@example.com"].reverse().map(c => c.charCodeAt(0) + 7))
+
 ### Project pages
 
 A project with a `page` block in `js/projects.js` opens as its own page from the Work list (address `#work/<slug>`); the others still open the side sheet. The page has a header with a row of facts, the strongest finished sheets first, then one chapter per place or subject. Each chapter shows its finals and can fold its rounds away under "How it got there". A list of chapters stays on screen, and any image opens large, fitted or at actual size. Everdale is the first one; its images and the text in square brackets are stand-ins.

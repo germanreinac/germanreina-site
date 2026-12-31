@@ -521,6 +521,7 @@
     setBar();
     if (mode === "play" && window.__playShown) { window.__playShown(); burst(document.querySelector("#view-play .index__title")); }
     if (mode === "index") burst(document.querySelector("#view-index .index__title"));
+    if (mode === "about") showMail();
     if (mode === "about") burst(document.querySelector("#view-about .index__title"));
     if (mode === "project") burst(document.querySelector("#view-project .index__title"));
     if (heroVideo && !reduceMotion) { // only play while the home page is showing
@@ -1623,15 +1624,21 @@
     modes.addEventListener("dragstart", function (e) { e.preventDefault(); });
   }
 
+  // Puts the scrambled contact address together (backwards, each character shifted by 7). Only runs
+  // once someone opens About, so it is in neither the code nor the page before that.
+  function showMail() {
+    var a = document.getElementById("about-mail");
+    if (!a || a.textContent || !site.mail) return;
+    var s = site.mail.map(function (n) { return String.fromCharCode(n - 7); }).reverse().join("");
+    a.textContent = s;
+    a.href = "mail" + "to:" + s;
+  }
   function buildAbout() {
     var about = site.about;
     if (!about || !document.getElementById("view-about")) return;
     function byId(id) { return document.getElementById(id); }
     byId("about-lead").textContent = about.lead;
     byId("about-text").textContent = about.text;
-    var mail = byId("about-mail");
-    mail.textContent = site.email;
-    mail.href = "mailto:" + site.email;
     site.links.forEach(function (l) { byId("about-links").appendChild(outLink(l.label + " ↗", l.url)); });
     var img = el("img");
     img.src = about.photo.src;

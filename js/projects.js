@@ -18,7 +18,9 @@ window.SITE = {
   intro: "Artist from Lanzarote, currently at Supercell.\nCreator of the art for OlliOlli World.", // \n starts a new line
   nameHint: "who's this? ↓", // small line above the name on the home page; it and the name open About
   motto: "Stay creative, stay weird.",
-  email: "germanrc3@hotmail.com",
+  // The contact address, scrambled so bots reading the code don't find it. The page puts it together
+  // when About is opened. To make the numbers for a new one, see "Changing the email" in the README.
+  mail: [116, 118, 106, 53, 115, 112, 104, 116, 123, 118, 111, 71, 58, 106, 121, 117, 104, 116, 121, 108, 110],
   portfolio: { label: "ArtStation", url: "https://www.artstation.com/germanreina" },
 
   // The four doors on the home page.
